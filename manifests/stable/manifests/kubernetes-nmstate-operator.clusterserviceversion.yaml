@@ -17,7 +17,7 @@ metadata:
     categories: OpenShift Optional
     certified: "false"
     containerImage: quay.io/openshift/origin-kubernetes-nmstate-operator:4.19
-    createdAt: "2022-02-21 08:46:16"
+    createdAt: "2025-06-26T05:47:34Z"
     description: |
       Kubernetes NMState is a declaritive means of configuring NetworkManager.
     olm.skipRange: '>=4.3.0 <4.19.0'
@@ -27,6 +27,7 @@ metadata:
     operators.operatorframework.io/project_layout: go.kubebuilder.io/v3
     repository: https://github.com/openshift/kubernetes-nmstate
     support: Red Hat, Inc.
+    operators.openshift.io/valid-subscription: "false"
     features.operators.openshift.io/disconnected: "true"
     features.operators.openshift.io/fips-compliant: "true"
     features.operators.openshift.io/proxy-aware: "false"
@@ -34,6 +35,9 @@ metadata:
     features.operators.openshift.io/token-auth-aws: "false"
     features.operators.openshift.io/token-auth-azure: "false"
     features.operators.openshift.io/token-auth-gcp: "false"
+    features.operators.openshift.io/cnf: "false"
+    features.operators.openshift.io/cni: "false"
+    features.operators.openshift.io/csi: "false"
   labels:
     operatorframework.io/arch.amd64: supported
     operatorframework.io/arch.arm64: supported
@@ -65,18 +69,12 @@ spec:
                 - configmaps
                 - endpoints
                 - events
+                - namespaces
                 - persistentvolumeclaims
                 - pods
                 - secrets
-                - services
-              verbs:
-                - '*'
-            - apiGroups:
-                - ""
-              resources:
-                - configmaps
-                - namespaces
                 - serviceaccounts
+                - services
               verbs:
                 - '*'
             - apiGroups:
@@ -94,6 +92,7 @@ spec:
                 - '*'
             - apiGroups:
                 - apiextensions.k8s.io
+                - nmstate.io
               resources:
                 - '*'
               verbs:
@@ -121,12 +120,13 @@ spec:
                 - create
                 - get
                 - list
+                - patch
                 - update
                 - watch
             - apiGroups:
-                - nmstate.io
+                - networking.k8s.io
               resources:
-                - '*'
+                - networkpolicies
               verbs:
                 - '*'
             - apiGroups:
@@ -168,6 +168,9 @@ spec:
             strategy: {}
             template:
               metadata:
+                annotations:
+                  target.workload.openshift.io/management: |
+                    {"effect": "PreferredDuringScheduling"}
                 labels:
                   app: kubernetes-nmstate-operator
                   name: kubernetes-nmstate-operator
@@ -207,7 +210,7 @@ spec:
                       - name: PLUGIN_IMAGE
                         value: quay.io/openshift/origin-nmstate-console-plugin:4.19
                       - name: HANDLER_IMAGE_PULL_POLICY
-                        value: Always
+                        value: IfNotPresent
                       - name: HANDLER_NAMESPACE
                         value: openshift-nmstate
                       - name: MONITORING_NAMESPACE
@@ -215,9 +218,33 @@ spec:
                       - name: KUBE_RBAC_PROXY_IMAGE
                         value: quay.io/openshift/origin-kube-rbac-proxy:4.19
                     image: quay.io/openshift/origin-kubernetes-nmstate-operator:4.19
-                    imagePullPolicy: Always
+                    imagePullPolicy: IfNotPresent
+                    livenessProbe:
+                      failureThreshold: 3
+                      httpGet:
+                        path: /healthz
+                        port: healthprobe
+                      initialDelaySeconds: 10
+                      periodSeconds: 10
+                      successThreshold: 1
+                      timeoutSeconds: 1
                     name: nmstate-operator
+                    ports:
+                      - containerPort: 8081
+                        name: healthprobe
+                    readinessProbe:
+                      failureThreshold: 3
+                      httpGet:
+                        path: /readyz
+                        port: healthprobe
+                      initialDelaySeconds: 10
+                      periodSeconds: 10
+                      successThreshold: 1
+                      timeoutSeconds: 1
                     resources:
+                      limits:
+                        cpu: 500m
+                        memory: 128Mi
                       requests:
                         cpu: 60m
                         memory: 30Mi
