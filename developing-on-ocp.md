@@ -146,6 +146,6 @@ $ find manifests -type f -exec sed -i 's/4.12/4.13/g' {} +
 
 ## Making Changes in CI
 
-The jobs which run in CI are defined in the [openshift/release](https://github.com/openshift/release) repository in the [openshift-kubernetes-nmstate-master.yaml](https://github.com/openshift/release/blob/master/ci-operator/config/openshift/kubernetes-nmstate/openshift-kubernetes-nmstate-master.yaml) file. For each release a new file will be created by the aos-art-bot and defines the steps for a certain release (e.g. openshift-kubernetes-nmstate-release-4.11.yaml). 
+The jobs which run in CI are defined in the [openshift/release](https://github.com/openshift/release) repository in the [openshift-kubernetes-nmstate-master.yaml](https://github.com/openshift/release/blob/master/ci-operator/config/openshift/kubernetes-nmstate/openshift-kubernetes-nmstate-master.yaml) file. For each release a new file will be created by the aos-art-bot and defines the steps for a certain release (e.g. openshift-kubernetes-nmstate-release-4.11.yaml).
 
 Check out the [CI Operator docs](https://docs.ci.openshift.org/docs/architecture/ci-operator/) about how to configure CI jobs.

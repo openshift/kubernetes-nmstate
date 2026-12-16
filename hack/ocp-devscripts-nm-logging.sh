@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # This script captures the logs of network manager, network manager dispatcher
-# and the entire journal of the cluster nodes created by dev-scripts. 
+# and the entire journal of the cluster nodes created by dev-scripts.
 # This script may not run outside the VM host!
 
 set -e
@@ -15,27 +15,27 @@ if ! sudo virsh list | grep ostest >/dev/null; then
 fi
 
 echo "Getting cluster nodes..."
-for node in $(oc get no -ojsonpath='{.items[*].metadata.name}'); do 
+for node in $(oc get no -ojsonpath='{.items[*].metadata.name}'); do
 	nodes+=( ${node%%.*} )
 done
 
 read -p "Do you want me to cleanup ~/.ssh/known_hosts file and add the new keys of the cluster nodes? (y/n) " yn
 case $yn in
-	[yY] ) 
+	[yY] )
 		for no in ${nodes[@]}; do sed -i "/^${no}/d" ~/.ssh/known_hosts; done
 		for no in ${nodes[@]}; do ssh-keyscan -t ecdsa ${no} >> ~/.ssh/known_hosts; done
 		;;
-	[nN] ) 
+	[nN] )
 		echo "Not cleaning up"
 		;;
-	* ) 
+	* )
 		echo "Invalid response"
 		exit 1;;
 esac
 
 read -p "Do you want me to enable trace logging in NetworkManager? (y/n) " yn
 case $yn in
-	[yY] ) 
+	[yY] )
 		echo "Enable trace logging in NetworkManager..."
 		for node in ${nodes[@]}; do
 			ssh core@${node} sudo sed -i 's/^\#*level=.*$/level=TRACE/g' /etc/NetworkManager/NetworkManager.conf
@@ -43,10 +43,10 @@ case $yn in
             echo "Trace logging enabled on ${node}"
 		done
 		;;
-	[nN] ) 
+	[nN] )
 		echo "No trace logging enabled"
 		;;
-	* ) 
+	* )
 		echo "Invalid response"
 		exit 1;;
 esac
