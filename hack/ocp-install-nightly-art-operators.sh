@@ -30,7 +30,7 @@ if [[ "${brew_credentials}" == "null" ]]; then
   # Brew token does not exist. Create one
   brew_credentials=$(curl --negotiate -u : -X POST -H 'Content-Type: application/json' --data '{"description":"openshift 4 testing"}' https://employee-token-manager.registry.redhat.com/v1/tokens -s)
   if [[ -z "$brew_credentials" ]] || [[ "$brew_credentials" == "null" ]]; then
-    echo "Could not create a Brew token for you. Please visit https://source.redhat.com/groups/public/teamnado/wiki/brew_registry for more information about creating the Brew token manually." 
+    echo "Could not create a Brew token for you. Please visit https://source.redhat.com/groups/public/teamnado/wiki/brew_registry for more information about creating the Brew token manually."
     exit 1
   fi
   echo "Brew token created"
