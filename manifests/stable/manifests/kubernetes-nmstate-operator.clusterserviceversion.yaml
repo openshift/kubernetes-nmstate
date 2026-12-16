@@ -16,11 +16,11 @@ metadata:
     capabilities: Basic Install
     categories: OpenShift Optional
     certified: "false"
-    containerImage: quay.io/openshift/origin-kubernetes-nmstate-operator:5.0
-    createdAt: "2026-09-03T05:31:39Z"
+    containerImage: quay.io/openshift/origin-kubernetes-nmstate-operator:5.1
+    createdAt: "2026-12-16T10:56:10Z"
     description: |
       Kubernetes NMState is a declaritive means of configuring NetworkManager.
-    olm.skipRange: ">=4.3.0 <5.0.0"
+    olm.skipRange: ">=4.3.0 <5.1.0"
     operatorframework.io/suggested-namespace: openshift-nmstate
     operators.openshift.io/infrastructure-features: '["disconnected"]'
     operators.operatorframework.io/builder: operator-sdk-v1.37.0
@@ -43,7 +43,7 @@ metadata:
     operatorframework.io/arch.arm64: supported
     operatorframework.io/arch.ppc64le: supported
     operatorframework.io/arch.s390x: supported
-  name: kubernetes-nmstate-operator.v5.0.0
+  name: kubernetes-nmstate-operator.v5.1.0
   namespace: openshift-nmstate
 spec:
   apiservicedefinitions: {}
@@ -334,7 +334,7 @@ spec:
                         value: "6060"
                       - name: RUN_OPERATOR
                       - name: HANDLER_IMAGE
-                        value: quay.io/openshift/origin-kubernetes-nmstate-handler:5.0
+                        value: quay.io/openshift/origin-kubernetes-nmstate-handler:5.1
                       - name: HANDLER_IMAGE_PULL_POLICY
                         value: IfNotPresent
                       - name: HANDLER_NAMESPACE
@@ -342,14 +342,14 @@ spec:
                           fieldRef:
                             fieldPath: metadata.namespace
                       - name: PLUGIN_IMAGE
-                        value: quay.io/openshift/origin-nmstate-console-plugin:5.0
+                        value: quay.io/openshift/origin-nmstate-console-plugin:5.1
                       - name: MONITORING_NAMESPACE
                         value: openshift-monitoring
                       - name: OPERATOR_NAMESPACE
                         valueFrom:
                           fieldRef:
                             fieldPath: metadata.namespace
-                    image: quay.io/openshift/origin-kubernetes-nmstate-operator:5.0
+                    image: quay.io/openshift/origin-kubernetes-nmstate-operator:5.1
                     imagePullPolicy: IfNotPresent
                     livenessProbe:
                       failureThreshold: 3
@@ -415,7 +415,7 @@ spec:
     - NetworkManager
   labels:
     olm-owner-enterprise-app: kubernetes-nmstate-operator
-    olm-status-descriptors: kubernetes-nmstate-operator.v5.0.0
+    olm-status-descriptors: kubernetes-nmstate-operator.v5.1.0
   links:
     - name: Kubernetes Nmstate Operator
       url: https://github.com/nmstate/kubernetes-nmstate
@@ -428,4 +428,4 @@ spec:
   selector:
     matchLabels:
       name: kubernetes-nmstate-operator
-  version: 5.0.0
+  version: 5.1.0
